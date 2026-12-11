@@ -258,6 +258,16 @@ h3{font:400 1.5rem/1.16 var(--serif)}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .hero-art .h-moru{transform:rotate(7deg)} .hero-art .h-plumi{transform:rotate(-4deg)}
 }
+.water{position:absolute;left:0;right:0;top:57%;bottom:5%;pointer-events:none;z-index:0;opacity:.4;mix-blend-mode:soft-light;
+background:repeating-linear-gradient(177deg,rgba(255,255,255,0) 0 13px,rgba(255,255,255,.75) 15px,rgba(255,255,255,0) 18px 29px),
+repeating-linear-gradient(183deg,rgba(255,255,255,0) 0 21px,rgba(255,250,235,.55) 23px,rgba(255,255,255,0) 26px 41px);
+background-size:260px 58px,340px 82px;animation:ripple 11s linear infinite;
+-webkit-mask-image:radial-gradient(ellipse 62% 75% at 52% 35%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 62% 75% at 52% 35%,#000 25%,transparent 78%)}
+@keyframes ripple{from{background-position:0 0,0 0}to{background-position:260px 58px,-340px 82px}}
+.hero-art .h-kipi{transform-origin:50% 95%;animation:rise .9s .45s var(--ease) both,sway-a 7.2s ease-in-out 1.8s infinite}
+.hero-art .h-tobo{transform-origin:50% 95%;animation:rise .9s .45s var(--ease) both,sway-b 6.6s ease-in-out 2.6s infinite}
+@keyframes sway-a{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-2deg) translateY(-2%)}}
+@keyframes sway-b{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(1.6deg) translateY(-1.5%)}60%{transform:rotate(-1deg) translateY(0)}}
 .proof{font-size:15px;line-height:1.5;color:#4a5a5a;border-left:2px solid #d8b25a;padding-left:12px;margin:0 0 16px}
 </style>
 </head>
@@ -298,6 +308,7 @@ h3{font:400 1.5rem/1.16 var(--serif)}
         <img src="assets/hero-desktop-1920.webp" srcset="assets/hero-desktop-1440.webp 1440w, assets/hero-desktop-1920.webp 1920w, assets/hero-desktop-2560.webp 2560w, assets/hero-desktop-3360.webp 3360w" sizes="(min-width: 2400px) 2400px, 100vw" width="3360" height="1470" fetchpriority="high" decoding="async"
           alt="A painting of a long stone weir across a lake at first light. A large gold ring stands on the weir with the rising sun inside it. People walk and cycle across, sailing boats drift on the water and a town climbs the far shore. In the foreground four small helpers with gold halos hover over the water and stand on a stone terrace.">
       </picture>
+      <div class="water" aria-hidden="true"></div>
       <svg class="helper h-moru" viewBox="7.03 15.52 137.85 148.58" aria-hidden="true"><use href="#moru"/></svg>
       <svg class="helper h-plumi" viewBox="11.09 7.11 137.85 151.91" aria-hidden="true"><use href="#plumi"/></svg>
       <svg class="helper h-kipi" viewBox="9.06 21.61 141.91 137.41" aria-hidden="true"><use href="#kipi"/></svg>
