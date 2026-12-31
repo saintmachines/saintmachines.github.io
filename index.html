@@ -224,11 +224,27 @@ h3{font:400 1.5rem/1.16 var(--serif)}
 /* ---------- papers */
 .paper-list{min-width:0;overflow-wrap:anywhere}
 .paper-list article+article{margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)}
-.paper-title{font:400 clamp(1.5rem,2.3vw,1.875rem)/1.2 var(--serif);max-width:26em}
+.paper-byline{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:.9375rem;color:var(--ink-2)}
+.paper-byline strong{color:var(--water);font-weight:600}
+.paper-byline span{border-left:1px solid var(--line);padding-left:12px;line-height:1}
+.paper-title{font-size:1.5rem;line-height:1.22;text-wrap:balance;margin:.35em 0 .5em;max-width:32em}
 .paper-title a{text-decoration:none}
 .paper-title a:hover{text-decoration:underline}
-.venue{display:flex;flex-wrap:wrap;gap:4px 0;margin-top:.9em;color:var(--ink-2)}
-.venue span + span{margin-left:16px;padding-left:16px;border-left:1px solid var(--line)}
+.paper-summary{font-size:1.0625rem;line-height:1.5;color:var(--ink-2);max-width:46em;text-wrap:pretty}
+.paper-summary+.paper-summary{margin-top:.35em}
+.paper-summary strong{color:var(--ink);font-weight:600}
+.paper-list .venue{font-size:.9375rem;color:var(--ink-2);margin-top:.8em;text-wrap:pretty}
+.paper-list .venue span::before{content:" · "}
+.paper-list .venue a{text-decoration-color:var(--line)}
+.paper-list .venue a:hover{color:var(--water);text-decoration-color:currentColor}
+.paper-list .rowlinks{gap:0 22px;margin-top:.3rem;color:var(--water);font-size:1rem}
+.paper-list .rowlinks a{display:inline-flex;align-items:center;min-height:40px}
+@media (max-width:759px){
+  .paper-title{font-size:1.3125rem;text-wrap:balance}
+  .paper-list .rowlinks a{min-height:44px}
+  .paper-list .venue span{display:block}
+  .paper-list .venue span::before{content:none}
+}
 
 /* ---------- how we work */
 .ways{display:grid;gap:30px 44px}
@@ -252,8 +268,6 @@ h3{font:400 1.5rem/1.16 var(--serif)}
   .nav{gap:2px 22px}
   .nav .opt{display:none}
   .plate-note{text-align:left}
-  .venue{flex-direction:column}
-  .venue span + span{margin-left:0;padding-left:0;border-left:0}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -429,15 +443,21 @@ background-size:260px 58px,340px 82px;animation:ripple 11s linear infinite;
     <div class="wrap split">
       <h2 id="papers-h">Papers</h2>
       <div class="paper-list">
-        <article>
-          <p class="paper-title"><a href="https://doi.org/10.5281/zenodo.25513706">Read the Order, Don't Extract It: Deriving Agent Memory Structure from the Bytes</a></p>
-          <p class="venue">Woosang Lim · MUSTER · Zenodo preprint · Version 2 (2026)</p>
-          <p class="rowlinks"><a href="https://doi.org/10.5281/zenodo.25513706">DOI 10.5281/zenodo.25513706</a><a href="https://zenodo.org/records/25513706/files/MUSTER_ICLR_revision.pdf">Read PDF</a><a href="https://saintmachines.github.io/MUSTER/#cite">Cite</a></p>
+        <article aria-labelledby="muster-paper">
+          <p class="paper-byline"><strong>SAINT Machines</strong><span>Agent memory</span></p>
+          <h3 id="muster-paper" class="paper-title"><a href="https://doi.org/10.5281/zenodo.25513706">Read the Order, Don't Extract It: Deriving Agent Memory Structure from the Bytes</a></h3>
+          <p class="paper-summary">MUSTER uses line numbers and record boundaries to retrieve past conversations in order. It needs no generative model calls at setup.</p>
+          <p class="paper-summary">On MemoryAgentBench with GPT-4o-mini, MUSTER scored <strong>60.7</strong> overall versus <strong>43.6</strong> for True Memory.</p>
+          <p class="venue">Zenodo preprint · v2 · 2026<span><a href="https://doi.org/10.5281/zenodo.25513706">DOI 10.5281/zenodo.25513706</a></span></p>
+          <p class="rowlinks"><a href="https://zenodo.org/records/25513706/files/MUSTER_ICLR_revision.pdf">Read PDF</a><a href="https://saintmachines.ai/MUSTER/">Project page</a><a href="https://saintmachines.ai/MUSTER/#cite">Cite</a></p>
         </article>
-        <article>
-          <p class="paper-title"><a href="https://arxiv.org/abs/2611.07222">SPILLWAY: Separating Target Admission from Sanitization to Defend Tool-Using Agents against Prompt Injection</a></p>
-          <p class="venue"><span>arXiv 2611.07222</span><span><a href="https://neurips.cc/virtual/2026/workshop/137500">NeurIPS 2026 Workshop, Agents in the Wild</a></span></p>
-          <p class="rowlinks"><a href="https://arxiv.org/abs/2611.07222">Read on arXiv</a><a href="https://saintmachines.github.io/spillway/">Project page</a></p>
+        <article aria-labelledby="spillway-paper">
+          <p class="paper-byline"><strong>SAINT Machines</strong><span>Agent security</span></p>
+          <h3 id="spillway-paper" class="paper-title"><a href="https://arxiv.org/abs/2611.07222">SPILLWAY: Separating Target Admission from Sanitization to Defend Tool-Using Agents against Prompt Injection</a></h3>
+          <p class="paper-summary">SPILLWAY checks email, file and payment destinations against structured tool data. It filters untrusted text separately.</p>
+          <p class="paper-summary">Under AgentDojo’s standard attack, mean in-scope attack success across 12 settings fell from <strong>30.5%</strong> without a defense to <strong>0%</strong> with SPILLWAY.</p>
+          <p class="venue"><a href="https://arxiv.org/abs/2611.07222">arXiv 2611.07222</a> · v3 · 2026<span>Earlier version at <a href="https://neurips.cc/virtual/2026/workshop/137500">NeurIPS 2026 Workshop, Agents in the Wild</a></span></p>
+          <p class="rowlinks"><a href="https://arxiv.org/pdf/2611.07222">Read PDF</a><a href="https://saintmachines.ai/spillway/">Project page</a><a href="https://saintmachines.ai/spillway/#cite">Cite</a></p>
         </article>
       </div>
     </div>
