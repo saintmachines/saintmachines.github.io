@@ -231,9 +231,37 @@ h3{font:400 1.5rem/1.16 var(--serif)}
 .venue span + span{margin-left:16px;padding-left:16px;border-left:1px solid var(--line)}
 
 /* ---------- how we work */
-.ways{display:grid;gap:30px 44px}
-@media (min-width:760px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ways p{margin-top:.5em;color:var(--ink-2);font-size:1.0625rem}
+#how .method-label{font:600 1.0625rem/1.3 var(--sans);letter-spacing:.01em;color:var(--water);margin-bottom:.8em}
+.method-title{font:400 clamp(2rem,3.6vw,3.25rem)/1.12 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.method-title span{white-space:nowrap}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space);--space:clamp(24px,4vw,64px);--mark:52px;position:relative;margin:clamp(32px,4vw,54px) 0 0;padding:0;list-style:none}
+.ways li{position:relative;min-width:0}
+.ways .sign{display:grid;place-items:center;width:var(--mark);height:var(--mark);margin-bottom:18px;color:var(--water);border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+.sign svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ways li:not(:last-child)::before,.ways li:not(:last-child)::after{content:"";position:absolute;top:calc(var(--mark)/2);right:calc(12px - var(--space))}
+.ways li:not(:last-child)::before{left:calc(var(--mark) + 12px);height:1px;background:var(--line)}
+.ways li:not(:last-child)::after{width:7px;height:7px;border-top:1px solid var(--water);border-right:1px solid var(--water);transform:translateY(-45%) rotate(45deg)}
+.ways h3{font-size:clamp(1.3125rem,2vw,1.75rem);text-wrap:balance}
+.ways p{margin-top:.55em;color:var(--ink-2);font-size:1.125rem;line-height:1.5;max-width:37ch;text-wrap:pretty}
+.feedback{display:flex;align-items:center;gap:18px;margin:28px 0 0;font:italic 400 1.25rem/1.4 var(--serif);color:var(--water);text-align:center;text-wrap:balance}
+.feedback::before,.feedback::after{content:"";flex:1;height:22px;border-bottom:1px solid var(--line);align-self:center;transform:translateY(-11px)}
+.feedback::before{border-left:1px solid var(--line);margin-left:26px;border-bottom-left-radius:16px}
+.feedback::after{border-right:1px solid var(--line);margin-right:26px;border-bottom-right-radius:16px}
+.feedback svg{flex:none;width:20px;height:20px;margin-right:-10px;fill:none;stroke:var(--water);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+@media(max-width:959px){
+  .method-title{font-size:clamp(1.625rem,8.6vw,2.125rem)}
+  .ways{grid-template-columns:1fr;--mark:44px;--space:32px}
+  .ways li{padding-left:calc(var(--mark) + 16px)}
+  .ways h3{font-size:1.375rem}
+  .ways .sign{position:absolute;left:0;top:0}
+  .ways li:not(:last-child)::before,.ways li:not(:last-child)::after{left:calc(var(--mark)/2);right:auto;top:auto;bottom:calc(10px - var(--space))}
+  .ways li:not(:last-child)::before{top:calc(var(--mark) + 9px);height:auto;width:1px}
+  .ways li:not(:last-child)::after{transform:translateX(-44%) rotate(135deg)}
+  .ways p{max-width:56ch;font-size:1.0625rem;margin-top:.4em}
+  .feedback{gap:16px;text-align:left;font-size:1.125rem;text-wrap:pretty}
+  .feedback svg{margin:0 12px}
+  .feedback::before,.feedback::after{display:none}
+}
 
 /* ---------- footer */
 .site-foot{margin-top:clamp(84px,10vw,140px);background:var(--deep);color:#dfe8e3}
@@ -444,18 +472,27 @@ background-size:260px 58px,340px 82px;animation:ripple 11s linear infinite;
   </section>
 
   <section id="how" aria-labelledby="how-h">
-    <div class="wrap split">
-      <h2 id="how-h">How we work</h2>
-      <div class="ways">
-        <div>
-          <h3>Decide with rules first</h3>
-          <p>Where an action goes is settled by something that cannot be talked out of it. A model is asked only by exception.</p>
-        </div>
-        <div>
-          <h3>Measure on others' benchmarks</h3>
-          <p>We report results with each benchmark's own scorer, on attacks we did not write.</p>
-        </div>
-      </div>
+    <div class="wrap">
+      <h2 id="how-h" class="method-label">How we work</h2>
+      <p class="method-title">From frontier research to <span>real-world</span> autonomy.</p>
+      <ol class="ways" role="list">
+        <li>
+          <span class="sign" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="3" fill="var(--gold)" stroke="none"/><ellipse cx="16" cy="16" rx="14" ry="6" transform="rotate(-38 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="6" transform="rotate(38 16 16)"/></svg></span>
+          <h3>Push the frontier.</h3>
+          <p>We study how AI agents remember, reason, learn and act so they can take on more responsibility safely.</p>
+        </li>
+        <li>
+          <span class="sign" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 25h22M8 21v-6m8 6V9m8 12V5"/><path d="M4 12h24" stroke="var(--brass)" stroke-dasharray="2 4"/></svg></span>
+          <h3>Test the limits.</h3>
+          <p>We build our own benchmarks and test against independent ones to uncover failures and measure progress.</p>
+        </li>
+        <li>
+          <span class="sign" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 14a11 11 0 0 1 19-5l2 3m0-7v7h-7M27 18a11 11 0 0 1-19 5l-2-3m0 7v-7h7"/><path d="m12 16 3 3 5-6" stroke="var(--brass)"/></svg></span>
+          <h3>Iterate fast. Deploy. Improve.</h3>
+          <p>We put research to work in SPILLWAY and MUSTER, then test and ship improvements in short cycles.</p>
+        </li>
+      </ol>
+      <p class="feedback"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h11a6 6 0 1 1 0 12H9M8 4 3 9l5 5"/></svg>What we learn in the field shapes our next experiment.</p>
     </div>
   </section>
 </main>
