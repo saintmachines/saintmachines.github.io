@@ -233,6 +233,21 @@ h3{font:400 1.5rem/1.16 var(--serif)}
 .paper-summary{font-size:1.0625rem;line-height:1.5;color:var(--ink-2);max-width:46em;text-wrap:pretty}
 .paper-summary+.paper-summary{margin-top:.35em}
 .paper-summary strong{color:var(--ink);font-weight:600}
+.mab-results{max-width:46em;font-size:1rem;color:var(--ink-2);margin-top:.3rem}
+.mab-results summary{display:flex;align-items:center;gap:.6em;padding-right:.4em;min-height:44px;width:fit-content;color:var(--water);font-weight:600;cursor:pointer;list-style:none}
+.mab-results summary::-webkit-details-marker{display:none}
+.mab-results summary::after{content:"";width:.42em;height:.42em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.1em) rotate(45deg)}
+.mab-results[open] summary::after{transform:translateY(.1em) rotate(225deg)}
+.mab-results table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9375rem;line-height:1.35}
+.mab-results th,.mab-results td{font-weight:400;text-align:right;padding:.47em 0 .47em .4em;border-bottom:1px solid var(--line)}
+.mab-results th:first-child{padding-left:0;text-align:left}
+.mab-results thead th,.mab-results tbody tr:first-child>*{font-weight:600;color:var(--ink)}
+.mab-results tbody tr:first-child>*{color:var(--water)}
+.mab-results .mab-track{width:43%;padding-inline:1.25em}
+.mab-results .mab-track span{display:block;height:6px;background:#91aaa6;border-radius:1px}
+.mab-results tr:first-child .mab-track span{background:var(--water)}
+.mab-results p{margin:.8em 0;font-size:.9375rem;line-height:1.45}
+@media(max-width:640px){.mab-results .mab-track{display:none}}
 .paper-list .venue{font-size:.9375rem;color:var(--ink-2);margin-top:.8em;text-wrap:pretty}
 .paper-list .venue span::before{content:" · "}
 .paper-list .venue a{text-decoration-color:var(--line)}
@@ -447,7 +462,24 @@ background-size:260px 58px,340px 82px;animation:ripple 11s linear infinite;
           <p class="paper-byline"><strong>SAINT Machines</strong><span>Agent memory</span></p>
           <h3 id="muster-paper" class="paper-title"><a href="https://doi.org/10.5281/zenodo.25513706">Read the Order, Don't Extract It: Deriving Agent Memory Structure from the Bytes</a></h3>
           <p class="paper-summary">MUSTER uses line numbers and record boundaries to retrieve past conversations in order. It needs no generative model calls at setup.</p>
-          <p class="paper-summary">On MemoryAgentBench, MUSTER beat full-context prompting across three GPT models. With GPT-4o-mini, it scored <strong>60.7</strong> overall, <strong>18.5&nbsp;points</strong> above the 128K baseline (42.2). The same model scored 43.6 with True Memory, 41.6 with HippoRAG-v2 and 38.9 with Mem0 (raw chunks).</p>
+          <p class="paper-summary">With GLM-5.3-Flash, MUSTER ranked <strong>first among eight systems</strong> on MemoryAgentBench. In paired tests, it beat the full-store baseline by <strong>5.2&nbsp;points</strong> (69.70 vs. 64.46) and all six other memory systems by <strong>11.1–35.9&nbsp;points</strong>.</p>
+          <details class="mab-results">
+            <summary>Compare all eight scores</summary>
+            <table aria-label="MemoryAgentBench overall scores with GLM-5.3-Flash" aria-describedby="mab-method">
+              <thead><tr><th scope="col">System</th><th class="mab-track" aria-hidden="true"></th><th scope="col">Score</th><th scope="col">MUSTER lead</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">MUSTER</th><td class="mab-track" aria-hidden="true"><span style="width:69.70%"></span></td><td>69.70</td><td>—</td></tr>
+                <tr><th scope="row">Full store</th><td class="mab-track" aria-hidden="true"><span style="width:64.46%"></span></td><td>64.46</td><td>+5.2</td></tr>
+                <tr><th scope="row">HippoRAG-v2</th><td class="mab-track" aria-hidden="true"><span style="width:58.65%"></span></td><td>58.65</td><td>+11.1</td></tr>
+                <tr><th scope="row">True Memory</th><td class="mab-track" aria-hidden="true"><span style="width:58.27%"></span></td><td>58.27</td><td>+11.4</td></tr>
+                <tr><th scope="row">Honcho</th><td class="mab-track" aria-hidden="true"><span style="width:41.73%"></span></td><td>41.73</td><td>+28.0</td></tr>
+                <tr><th scope="row">Hindsight</th><td class="mab-track" aria-hidden="true"><span style="width:38.62%"></span></td><td>38.62</td><td>+31.1</td></tr>
+                <tr><th scope="row">EverMemOS</th><td class="mab-track" aria-hidden="true"><span style="width:35.61%"></span></td><td>35.61</td><td>+34.1</td></tr>
+                <tr><th scope="row">Mem0</th><td class="mab-track" aria-hidden="true"><span style="width:33.79%"></span></td><td>33.79</td><td>+35.9</td></tr>
+              </tbody>
+            </table>
+            <p id="mab-method">Scores come from the archived evaluation in Tables 7 and 13. Table 18 reports the paired differences in points. In a separate evaluation with matched judging, MUSTER scored 70.03 and True Memory scored 58.48 (Table 1).</p>
+          </details>
           <p class="venue">Zenodo preprint · v2 · 2026<span><a href="https://doi.org/10.5281/zenodo.25513706">DOI 10.5281/zenodo.25513706</a></span></p>
           <p class="rowlinks"><a href="https://zenodo.org/records/25513706/files/MUSTER_ICLR_revision.pdf">Read PDF</a><a href="https://saintmachines.ai/MUSTER/">Project page</a><a href="https://saintmachines.ai/MUSTER/#cite">Cite</a></p>
         </article>
